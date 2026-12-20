@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Brand colours: change them here and every component follows. */
+:root {
+  --neon: #1fff2a;
+  --ink: #0b0b0b;
+  --paper: #f4f4f4;
+  --foot: #161616;
+  --muted: #8a8a8a;
+  --thin: #b4b4b4;
+  --radius-xl: 28px;
+}
+
+@theme {
+  --color-neon: var(--neon);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-foot: var(--foot);
+  --color-muted: var(--muted);
+  --color-thin: var(--thin);
+  --font-display: "Saira", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Poppins", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--neon);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* Arrow icons nudge toward the top-right on hover. */
+.arrow-hover svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arrow-hover:hover svg,
+.group:hover .arrow-hover svg {
+  transform: translate(2px, -2px) rotate(8deg);
+}
+
+.btn-press {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
+}
+.btn-press:hover {
+  transform: scale(1.03);
+}
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Inverted rounded corners for the hero notch (desktop only; on mobile the form sits below the hero). */
+@media (min-width: 48rem) {
+  .notch::before,
+  .notch::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: var(--radius-xl);
+    height: var(--radius-xl);
+    pointer-events: none;
+  }
+  .notch::before {
+    right: 100%;
+    background: radial-gradient(circle at 0 0, transparent calc(var(--radius-xl) - 0.5px), #fff var(--radius-xl));
+  }
+  .notch::after {
+    left: 100%;
+    background: radial-gradient(circle at 100% 0, transparent calc(var(--radius-xl) - 0.5px), #fff var(--radius-xl));
+  }
+}
+
+/* Left-pointing price tag. */
+.tag-shape {
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
+}
+
+/* Dark crumpled-paper texture for testimonial cards. */
+.paper-noise {
+  background-color: #0e0e0e;
+  background-image:
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(255, 255, 255, 0.05), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='225' elevation='38'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: auto, auto, 240px 240px;
+  background-blend-mode: normal, normal, overlay;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
